@@ -1,0 +1,29 @@
+{
+  "name": "campustrack-student-management",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @campustrack/api",
+    "dev:web": "npm run dev -w @campustrack/web",
+    "build": "npm run build -w @campustrack/web",
+    "start": "npm run start -w @campustrack/api",
+    "test": "npm run test -w @campustrack/api",
+    "db:generate": "npm run db:generate -w @campustrack/api",
+    "db:migrate": "npm run db:migrate -w @campustrack/api",
+    "db:seed": "npm run db:seed -w @campustrack/api",
+    "db:migrate:deploy": "npm run db:migrate:deploy -w @campustrack/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
